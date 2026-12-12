@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Compilar, probar y construir la imagen
-        run: docker build --progress=plain -t "bn-inventario:$GITHUB_SHA" .
+        run: docker build --progress=plain --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "bn-inventario:$GITHUB_SHA" .
 
       - name: Verificar el endpoint y extraer el JAR
         run: |
